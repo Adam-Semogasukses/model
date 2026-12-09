@@ -138,6 +138,79 @@
       }
     );
 
+        // 1. Pose Mengepal (semua jari menekuk ke dalam telapak)
+function poseMengepal() {
+  applyHandPose({
+    mixamorigRightHand: { x: 0, y: 0, z: -0.15 },
+
+    mixamorigRightHandIndex1: { x: 0, y: 0, z: 0.9 },
+    mixamorigRightHandIndex2: { x: 0, y: 0, z: 1.0 },
+    mixamorigRightHandIndex3: { x: 0, y: 0, z: 0.8 },
+
+    mixamorigRightHandMiddle1: { x: 0, y: 0, z: 0.95 },
+    mixamorigRightHandMiddle2: { x: 0, y: 0, z: 1.05 },
+    mixamorigRightHandMiddle3: { x: 0, y: 0, z: 0.85 },
+
+    mixamorigRightHandRing1: { x: 0, y: 0, z: 1.0 },
+    mixamorigRightHandRing2: { x: 0, y: 0, z: 1.1 },
+    mixamorigRightHandRing3: { x: 0, y: 0, z: 0.9 },
+
+    mixamorigRightHandPinky1: { x: 0, y: 0, z: 1.05 },
+    mixamorigRightHandPinky2: { x: 0, y: 0, z: 1.15 },
+    mixamorigRightHandPinky3: { x: 0, y: 0, z: 0.95 },
+
+    // Jempol menyilang ke depan kepalan
+    mixamorigRightHandThumb1: { x: 0.35, y: 0, z: 0.4 },
+    mixamorigRightHandThumb2: { x: 0.25, y: 0, z: 0.5 },
+    mixamorigRightHandThumb3: { x: 0.2, y: 0, z: 0.5 },
+  });
+}
+
+// 2. Pose Menunjuk (telunjuk lurus, jari lain menutup ke telapak)
+function poseMenunjuk() {
+  applyHandPose({
+    mixamorigRightHand: { x: 0, y: -0.1, z: -0.1 },
+
+    // Telunjuk lurus
+    mixamorigRightHandIndex1: { x: 0, y: 0, z: 0.05 },
+    mixamorigRightHandIndex2: { x: 0, y: 0, z: 0.0 },
+    mixamorigRightHandIndex3: { x: 0, y: 0, z: 0.0 },
+
+    // Jari tengah, manis, kelingking ditekuk
+    mixamorigRightHandMiddle1: { x: 0, y: 0, z: 0.95 },
+    mixamorigRightHandMiddle2: { x: 0, y: 0, z: 1.05 },
+    mixamorigRightHandMiddle3: { x: 0, y: 0, z: 0.85 },
+
+    mixamorigRightHandRing1: { x: 0, y: 0, z: 1.0 },
+    mixamorigRightHandRing2: { x: 0, y: 0, z: 1.1 },
+    mixamorigRightHandRing3: { x: 0, y: 0, z: 0.9 },
+
+    mixamorigRightHandPinky1: { x: 0, y: 0, z: 1.05 },
+    mixamorigRightHandPinky2: { x: 0, y: 0, z: 1.15 },
+    mixamorigRightHandPinky3: { x: 0, y: 0, z: 0.95 },
+
+    // Jempol mengunci jari tengah/manis
+    mixamorigRightHandThumb1: { x: 0.35, y: 0, z: 0.45 },
+    mixamorigRightHandThumb2: { x: 0.25, y: 0, z: 0.5 },
+    mixamorigRightHandThumb3: { x: 0.15, y: 0, z: 0.4 },
+  });
+}
+
+    window.addEventListener('keydown', (e) => {
+  if (e.key === '1') {
+    setBoneOffset('mixamorigRightArm', 0, 0, -0.7);
+    setBoneOffset('mixamorigRightForeArm', 0, -0.8, 0);
+  } else if (e.key === '2') {
+    setBoneOffset('mixamorigHead', -0.2, 0.45, 0);
+  } else if (e.key === '3') {
+    poseMengepal();
+  } else if (e.key === '4') {
+    poseMenunjuk();
+  } else if (e.key.toLowerCase() === 'r') {
+    resetAllPose();
+  }
+});
+
     window.addEventListener('keydown', (e) => {
       if (e.key === '1') {
       // Angkat lengan kanan & tekuk siku (sesuaikan dx, dy, dz sesuai hasil tesmu)
