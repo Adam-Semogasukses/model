@@ -79,6 +79,8 @@
         const model = gltf.scene;
         scene.add(model);
 
+        model.rotation.y = -Math.PI / 2;
+
         const box = new THREE.Box3().setFromObject(model);
         const center = box.getCenter(new THREE.Vector3());
         const size = box.getSize(new THREE.Vector3());
@@ -116,8 +118,8 @@
         case '2':
           rig.poseNengok();
           break;
-        case '3':
-          rig.poseDuaTangan();
+        case 'a':
+          rig.A();
           break;
         case '4':
           rig.Tunjuk();
@@ -125,9 +127,18 @@
         case 'r':
           rig.resetAllPose();
           break;
-        case '5':
-          rig.tes();
-          break
+        case 'b':
+          rig.B();
+          break;
+        case 'c':
+          rig.C();
+          break;
+        case 'd':
+          rig.D();
+          break;
+        case '0':
+          rig.batu();
+          break;
       }
     });
 
