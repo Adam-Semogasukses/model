@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Three.js GLB Rig Controller</title>
-  <style>
+<style>
     body {
       margin: 0;
       overflow: hidden;
       background-color: #0a0a0a;
+      font-family: monospace;
     }
     #info {
       position: absolute;
       top: 12px;
       left: 12px;
       color: #f5f5f5;
-      font-family: monospace;
       font-size: 13px;
       line-height: 1.5;
       background: rgba(24, 24, 24, 0.88);
@@ -23,6 +23,33 @@
       border-radius: 8px;
       border: 1px solid #303030;
       pointer-events: none;
+    }
+    #toolbar {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 8px;
+      z-index: 10;
+    }
+    #toggleBoneBtn {
+      background: #181818;
+      color: #f5f5f5;
+      border: 1px solid #525252;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    #toggleBoneBtn:hover {
+      background: #262626;
+      border-color: #a3a3a3;
+    }
+    #toggleBoneBtn[aria-pressed="true"] {
+      background: #262626;
+      border-color: #e5e5e5;
     }
   </style>
 
@@ -37,11 +64,16 @@
 </head>
 <body>
 
+  <div id="toolbar">
+    <button id="toggleBoneBtn" type="button" aria-pressed="true">Bone: ON</button>
+  </div>
+
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
     import { RigController } from './RigController.js';
+    import { Poses } from './poses.js';
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x181818);
@@ -71,6 +103,15 @@
 
     let mixer = null;
     let rig = null;
+    let skeletonHelper = null;
+
+    const toggleBoneBtn = document.getElementById('toggleBoneBtn');
+    toggleBoneBtn.addEventListener('click', () => {
+      if (!skeletonHelper) return;
+      skeletonHelper.visible = !skeletonHelper.visible;
+      toggleBoneBtn.setAttribute('aria-pressed', String(skeletonHelper.visible));
+      toggleBoneBtn.textContent = skeletonHelper.visible ? 'Bone: ON' : 'Bone: OFF';
+    });
 
     const loader = new GLTFLoader();
     loader.load(
@@ -91,8 +132,8 @@
         controls.target.set(0, 0, 0);
         controls.update();
 
-        const helper = new THREE.SkeletonHelper(model);
-        scene.add(helper);
+        skeletonHelper = new THREE.SkeletonHelper(model);
+        scene.add(skeletonHelper);
 
         rig = new RigController(model, { smoothSpeed: 10 });
 
@@ -116,28 +157,37 @@
           rig.Tegak();
           break;
         case '2':
-          rig.poseNengok();
+          rig.posetes();
           break;
-        case 'a':
-          rig.A();
-          break;
-        case '4':
-          rig.Tunjuk();
+        case '3':
+          Poses.poseNengok(rig);
           break;
         case 'r':
           rig.resetAllPose();
           break;
+        case 'a':
+          Poses.A(rig);
+          break;
         case 'b':
-          rig.B();
+          Poses.B(rig);
           break;
         case 'c':
-          rig.C();
+          Poses.C(rig);
           break;
         case 'd':
-          rig.D();
+          Poses.D(rig);
+          break;
+        case 'e':
+          Poses.E(rig);
+          break;
+        case 'f':
+          rig.F();
           break;
         case '0':
           rig.batu();
+          break;
+        case '4':
+          rig.Tunjuk();
           break;
       }
     });
