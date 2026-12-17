@@ -257,7 +257,59 @@ E(rig){
 //===============================================================================
 //===============================================================================
 
+F(rig){
+  rig.setBoneOffset('mixamorigRightArm', -0.3, 0, -1);
+  rig.setBoneOffset('mixamorigRightForeArm', 1, -0.1, -1.5);
+  rig.setBoneOffset('mixamorigRightHand', 0, 1, 0.5);
 
+  rig.setBoneOffset('mixamorigLeftArm', 0.2, 0, 0.7);
+  rig.setBoneOffset('mixamorigLeftForeArm', 0, 0.3, 1.65);
+  rig.setBoneOffset('mixamorigLeftHand', 0, 0, 0.3);
+
+  // kanan - Jempol
+  rig.setBoneOffset('mixamorigRightHandThumb1', 0, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandThumb2', 0, 0, 1);
+  rig.setBoneOffset('mixamorigRightHandThumb3', 0, 0, 1);
+  // kanan - Telunjuk
+  rig.setBoneOffset('mixamorigRightHandIndex1', -0.1, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandIndex2', -0.1, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandIndex3', -0.1, 0, 0);
+  // kanan - Tengah
+  rig.setBoneOffset('mixamorigRightHandMiddle1', 0, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandMiddle2', 0, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandMiddle3', 0, 0, 0);
+  // kanan - Manis
+  rig.setBoneOffset('mixamorigRightHandRing1', 1.5, 0, -0.2);
+  rig.setBoneOffset('mixamorigRightHandRing2', 1.6, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandRing3', 1.6, 0, 0);
+  // kanan - Kelingking
+  rig.setBoneOffset('mixamorigRightHandPinky1', 1.5, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandPinky2', 1.15, 0, 0);
+  rig.setBoneOffset('mixamorigRightHandPinky3', 0.95, 0, 0);
+
+//===============================================================================
+
+  // kiri - Jempol
+  rig.setBoneOffset('mixamorigLeftHandThumb1', 0, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandThumb2', 0, 0, -1);
+  rig.setBoneOffset('mixamorigLeftHandThumb3', 0, 0, -1);
+  // kiri - Telunjuk
+  rig.setBoneOffset('mixamorigLeftHandIndex1', 0, 0, -0.4);
+  rig.setBoneOffset('mixamorigLeftHandIndex2', 0, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandIndex3', 0, 0, 0);
+  //kiri - tengah
+  rig.setBoneOffset('mixamorigLeftHandMiddle1', 1.5, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandMiddle2', 1.6, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandMiddle3', 1.6, 0, 0);
+  //kiri - manis
+  rig.setBoneOffset('mixamorigLeftHandRing1', 1.5, 0, 0.2);
+  rig.setBoneOffset('mixamorigLeftHandRing2', 1.6, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandRing3', 1.6, 0, 0);
+  //kiri - kelingking
+  rig.setBoneOffset('mixamorigLeftHandPinky1', 1.5, 0, 0.4);
+  rig.setBoneOffset('mixamorigLeftHandPinky2', 1.6, 0, 0);
+  rig.setBoneOffset('mixamorigLeftHandPinky3', 1.6, 0, 0);
+},
 
 //===============================================================================
 //===============================================================================
