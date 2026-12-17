@@ -165,6 +165,13 @@
         case 'r':
           rig.resetAllPose();
           break;
+        case '0':
+          rig.batu();
+          break;
+        case '4':
+          rig.Tunjuk();
+          break;
+//=========================================
         case 'a':
           Poses.A(rig);
           break;
@@ -181,13 +188,10 @@
           Poses.E(rig);
           break;
         case 'f':
-          rig.F();
+          Poses.F(rig);
           break;
-        case '0':
-          rig.batu();
-          break;
-        case '4':
-          rig.Tunjuk();
+        case 'g':
+          rig.G();
           break;
       }
     });
